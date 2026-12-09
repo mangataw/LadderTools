@@ -100,12 +100,8 @@ proxy-groups:
     interval: 600
     tolerance: 10
   - name: 非日节点
-    type: url-test
-    include-all: true
-    exclude-filter: "(?i)日本|东京|大阪|埼玉|JP|Japan"
-    url: https://www.gstatic.com/generate_204
-    interval: 600
-    tolerance: 10
+    type: select
+    proxies: [香港节点, 台湾节点, 狮城节点, 美国节点, 英国节点]
   - name: 奈飞节点
     type: select
     include-all: true

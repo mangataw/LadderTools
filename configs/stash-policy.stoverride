@@ -119,10 +119,13 @@ proxy-groups: #!replace
     interval: 600
 
   - name: 非日节点
-    type: url-test
-    include-all: true
-    filter: '^(?!.*(日本|东京|大阪|埼玉|JP|Japan|jp|japan)).*$'
-    interval: 600
+    type: select
+    proxies:
+      - 香港节点
+      - 台湾节点
+      - 狮城节点
+      - 美国节点
+      - 英国节点
 
   # 默认代理服务与媒体策略组。
   - name: AI
