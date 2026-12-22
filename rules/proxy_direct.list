@@ -1,6 +1,9 @@
 # 默认直连规则
 DOMAIN-SUFFIX,deepl.com
 
+# Cloudflare 安全验证（部分网站使用）
+DOMAIN,challenges.cloudflare.com
+
 # Steam 游戏下载和更新 CDN
 DOMAIN-SUFFIX,steamcontent.com
 DOMAIN,dl.steam.clngaa.com
