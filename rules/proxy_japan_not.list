@@ -1,2 +1,5 @@
 # 非日本节点专用规则
 DOMAIN-KEYWORD,javdb
+DOMAIN-SUFFIX,jdbimgs.com
+DOMAIN-SUFFIX,jdbstatic.com
+DOMAIN-SUFFIX,jav.app
