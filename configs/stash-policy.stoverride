@@ -137,6 +137,9 @@ proxy-groups: #!replace
       - 澳洲节点
       - 德国节点
 
+  - name: Github
+    type: select
+    proxies: [香港节点, 狮城节点, 日本节点, 美国节点, 澳洲节点, 节点选择, DIRECT]
   - name: 电报消息
     type: select
     proxies:
@@ -418,6 +421,13 @@ rule-providers: #!replace
   github:
     behavior: classical
     format: text
+    url: https://raw.githubusercontent.com/mangataw/LadderTools/main/rules/github.list
+    path: ./rules/custom_github.list
+    interval: 86400
+
+  github_upstream:
+    behavior: classical
+    format: text
     url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/GitHub/GitHub.list
     path: ./rules/github.list
     interval: 86400
@@ -586,12 +596,13 @@ rules: #!replace
   - RULE-SET,custom-not-japan,非日节点
   - RULE-SET,custom-proxy,节点选择
   - RULE-SET,ai,AI
+  - RULE-SET,github,Github
   - RULE-SET,google,谷歌服务
   - RULE-SET,google-fcm,谷歌服务
   - RULE-SET,telegram,电报消息
   - RULE-SET,telegram-cidr,电报消息,no-resolve
   - RULE-SET,game,游戏平台
-  - RULE-SET,github,节点选择
+  - RULE-SET,github_upstream,节点选择
   - RULE-SET,onedrive,微软云盘
   - RULE-SET,microsoft,微软服务
   - RULE-SET,apple,苹果服务

@@ -109,6 +109,9 @@ proxy-groups:
   - name: AI
     type: select
     proxies: [日本节点, 美国节点, 狮城节点, 澳洲节点, 德国节点]
+  - name: Github
+    type: select
+    proxies: [香港节点, 狮城节点, 日本节点, 美国节点, 澳洲节点, 节点选择, DIRECT]
   - name: 电报消息
     type: select
     proxies: [香港节点, 节点选择, 狮城节点, 台湾节点, 日本节点, 美国节点, 韩国节点, 手动切换分组, DIRECT]
@@ -174,7 +177,8 @@ rule-providers:
   telegram: {type: http, behavior: classical, format: text, path: ./ruleset/telegram.list, url: "${WORKER_ORIGIN}/rules/telegram.list", interval: 86400}
   telegram_cidr: {type: http, behavior: ipcidr, format: text, path: ./ruleset/telegram_cidr.list, url: "${WORKER_ORIGIN}/rules/telegram_cidr.list", interval: 86400}
   game: {type: http, behavior: classical, format: text, path: ./ruleset/game.list, url: "${WORKER_ORIGIN}/rules/game.list", interval: 86400}
-  github: {type: http, behavior: classical, format: text, path: ./ruleset/github.list, url: "${WORKER_ORIGIN}/rules/github.list", interval: 86400}
+  github: {type: http, behavior: classical, format: text, path: ./ruleset/custom_github.list, url: "https://raw.githubusercontent.com/mangataw/LadderTools/main/rules/github.list", interval: 86400}
+  github_upstream: {type: http, behavior: classical, format: text, path: ./ruleset/github.list, url: "${WORKER_ORIGIN}/rules/github.list", interval: 86400}
   onedrive: {type: http, behavior: classical, format: text, path: ./ruleset/onedrive.list, url: "${WORKER_ORIGIN}/rules/onedrive.list", interval: 86400}
   microsoft: {type: http, behavior: classical, format: text, path: ./ruleset/microsoft.list, url: "${WORKER_ORIGIN}/rules/microsoft.list", interval: 86400}
   apple: {type: http, behavior: classical, format: text, path: ./ruleset/apple.list, url: "${WORKER_ORIGIN}/rules/apple.list", interval: 86400}
@@ -206,12 +210,13 @@ rules:
   - RULE-SET,custom_japan_not,非日节点
   - RULE-SET,custom_proxy,节点选择
   - RULE-SET,ai_common,AI
+  - RULE-SET,github,Github
   - RULE-SET,google,谷歌服务
   - RULE-SET,google_fcm,谷歌服务
   - RULE-SET,telegram,电报消息
   - RULE-SET,telegram_cidr,电报消息
   - RULE-SET,game,游戏平台
-  - RULE-SET,github,节点选择
+  - RULE-SET,github_upstream,节点选择
   - RULE-SET,onedrive,微软云盘
   - RULE-SET,microsoft,微软服务
   - RULE-SET,apple,苹果服务
